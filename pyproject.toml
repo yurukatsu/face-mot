@@ -1,0 +1,28 @@
+[project]
+name = "face-mot"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "boxmot>=16.0.8",
+    "click>=8.3.1",
+    "emotiefflib>=1.1.1",
+    "insightface>=0.7.3",
+    "onnxruntime-gpu>=1.23.2",
+    "opencv-python>=4.11.0.86",
+    "timm==0.9.12",
+    "ultralytics>=8.3.249",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.40.0",
+    "ruff>=0.14.10",
+    "ty>=0.0.10",
+]
+
+[tool.poe.tasks]
+format = "uv run ruff format ."
+lint = "uv run ruff check --fix ."
+type-check = "uvx ty check ."
+check = ["format", "lint", "type-check"]
+
